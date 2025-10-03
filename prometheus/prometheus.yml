@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "node_app"
+    static_configs: 
+      - targets: ['172.17.0.2:3000']
+
+  - job_name: "flask_app"
+    static_configs: 
+      - targets: ['172.17.0.3:4000']

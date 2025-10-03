@@ -1,0 +1,142 @@
+================= Endpoint: /cpu-prime-test =================
+
+Testing Flask server: http://172.17.0.3:4000/cpu-prime-test
+Response:
+Calculated 9592 primes up to 100000
+Time taken: 275 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/cpu-prime-test
+Response:
+Calculated 9592 primes up to 100000
+Time taken: 23 ms
+--------------------------------------
+
+================= Endpoint: /cpu-fibonacci-test =================
+
+Testing Flask server: http://172.17.0.3:4000/cpu-fibonacci-test
+Response:
+fib(30) = 832040, took 0.1299s
+Time taken: 138 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/cpu-fibonacci-test
+Response:
+fib(30) = 832040, took 0.0179s
+Time taken: 25 ms
+--------------------------------------
+
+================= Endpoint: /cpu-hash-test =================
+
+Testing Flask server: http://172.17.0.3:4000/cpu-hash-test
+Response:
+1000 SHA256 hashes took 0.7089s
+Time taken: 717 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/cpu-hash-test
+Response:
+1000 SHA256 hashes took 0.8059s
+Time taken: 816 ms
+--------------------------------------
+
+================= Endpoint: /cpu-sort-test =================
+
+Testing Flask server: http://172.17.0.3:4000/cpu-sort-test
+Response:
+Sorting 1M numbers took 0.2492s
+Time taken: 388 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/cpu-sort-test
+Response:
+Sorting 1M numbers took 0.7587s
+Time taken: 859 ms
+--------------------------------------
+
+================= Endpoint: /cpu-string-concat-test =================
+
+Testing Flask server: http://172.17.0.3:4000/cpu-string-concat-test
+Response:
+Generated 1M strings of length 10 (total chars: 10000000) in 1.2791s
+Time taken: 1286 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/cpu-string-concat-test
+Response:
+Concatenated 100k random strings in 0.1502s
+Time taken: 157 ms
+--------------------------------------
+
+================= Endpoint: /memory-million-integer =================
+
+Testing Flask server: http://172.17.0.3:4000/memory-million-integer
+Response:
+Allocated 1000000 integers
+Time taken: 37 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/memory-million-integer
+Response:
+Allocated 1000000 integers
+Time taken: 64 ms
+--------------------------------------
+
+================= Endpoint: /json-memory =================
+
+Testing Flask server: http://172.17.0.3:4000/json-memory
+Response:
+Serialized 10000 objects to JSON in 0.0781s. Size: 4.28 MB
+Time taken: 103 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/json-memory
+Response:
+Serialized 10000 objects to JSON in 0.0402s. Size: 3.27 MB
+Time taken: 118 ms
+--------------------------------------
+
+================= Endpoint: /memory-large-list =================
+
+Testing Flask server: http://172.17.0.3:4000/memory-large-list
+Response:
+Allocated list of 10M floats. Approx size: 76.29 MB
+Time taken: 1036 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/memory-large-list
+Response:
+Allocated list of 10M floats. Approx size: 76.29 MB
+Time taken: 689 ms
+--------------------------------------
+
+================= Endpoint: /memory-large-dict =================
+
+Testing Flask server: http://172.17.0.3:4000/memory-large-dict
+Response:
+Allocated dict with 100k keys and 100 values each
+Time taken: 1035 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/memory-large-dict
+Response:
+Allocated dict with 100k keys and 100 values each
+Time taken: 694 ms
+--------------------------------------
+
+================= Endpoint: /io-file-write-test =================
+
+Testing Flask server: http://172.17.0.3:4000/io-file-write-test
+Response:
+Wrote 1M lines to file in 0.1691s
+Time taken: 177 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/io-file-write-test
+Response:
+Wrote 1M lines to file in 0.7586s
+Time taken: 766 ms
+--------------------------------------
+
+================= Endpoint: /io-file-read-test =================
+
+Testing Flask server: http://172.17.0.3:4000/io-file-read-test
+Response:
+Read 1000000 lines from file in 0.1491s
+Time taken: 185 ms
+--------------------------------------
+Testing Node server: http://172.17.0.2:3000/io-file-read-test
+Response:
+Read 1000001 lines from file in 0.1259s
+Time taken: 136 ms
+--------------------------------------
