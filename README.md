@@ -153,4 +153,21 @@ This will run all endpoints on both apps and save results in `log.txt`.
 
 ---
 
-Would you like me to also **add a `docker-compose.yml`** in the README so that you can spin up **Node, Flask, Prometheus, and Grafana all in one command**? That would make setup much easier.
+### 📊 Benchmark Results
+
+The following table shows benchmark results comparing **Flask** and **Node.js** implementations under identical workloads (time measured in **milliseconds**):
+
+| **Endpoint**              | **Flask Response**                                | **Flask Time (ms)** | **Node Response**                                  | **Node Time (ms)** | **Faster**                                                         |
+| ------------------------- | ------------------------------------------------- | ------------------- | -------------------------------------------------- | ------------------ | ------------------------------------------------------------------ |
+| `/cpu-prime-test`         | Calculated 9592 primes up to 100000               | 281                 | Calculated 9592 primes up to 100000                | 32                 | ✅ Node                                                             |
+| `/cpu-fibonacci-test`     | fib(30) = 832040, took 0.1301s                    | 139                 | fib(30) = 832040, took 0.0175s                     | 29                 | ✅ Node                                                             |
+| `/cpu-hash-test`          | 1000 SHA256 hashes took 0.7128s                   | 722                 | 1000 SHA256 hashes took 0.8001s                    | 808                | ✅ Flask                                                            |
+| `/cpu-sort-test`          | Sorting 1M numbers took 0.2464s                   | 387                 | Sorting 1M numbers took 0.7734s                    | 883                | ✅ Flask                                                            |
+| `/cpu-string-concat-test` | Generated 1M strings of length 10 in 1.2966s      | 1303                | Concatenated 100k random strings in 0.1474s        | 159                | ⚠️ Different workloads (Node much faster per 100k vs Flask per 1M) |
+| `/memory-million-integer` | Allocated 1000000 integers                        | 39                  | Allocated 1000000 integers                         | 64                 | ✅ Flask                                                            |
+| `/json-memory`            | Serialized 10000 objs to JSON in 0.078s (4.28 MB) | 104                 | Serialized 10000 objs to JSON in 0.0402s (3.27 MB) | 120                | ✅ Flask (slightly)                                                 |
+| `/memory-large-list`      | Allocated list of 10M floats (~76.29 MB)          | 1027                | Allocated list of 10M floats (~76.29 MB)           | 696                | ✅ Node                                                             |
+| `/memory-large-dict`      | Allocated dict with 100k keys × 100 values        | 982                 | Allocated dict with 100k keys × 100 values         | 696                | ✅ Node                                                             |
+| `/io-file-write-test`     | Wrote 1M lines to file in 0.1688s                 | 177                 | Wrote 1M lines to file in 0.7911s                  | 803                | ✅ Flask                                                            |
+| `/io-file-read-test`      | Read 1,000,000 lines in 0.1887s                   | 214                 | Read 1,000,001 lines in 0.1368s                    | 144                | ✅ Node                                                             |
+
